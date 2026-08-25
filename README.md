@@ -67,3 +67,14 @@ pnpm run lint
 # コードのフォーマット
 pnpm run format
 ```
+
+## リリースについて
+
+バージョン管理とリリースは [release-please](https://github.com/googleapis/release-please) で自動化されています。
+
+- コミットメッセージは [Conventional Commits](https://www.conventionalcommits.org/) 形式（`feat:` / `fix:` / `feat!:` など）で書いてください
+  - `fix:` → パッチバージョンが上がります
+  - `feat:` → マイナーバージョンが上がります
+  - `feat!:` または本文に `BREAKING CHANGE:` を含む → メジャーバージョンが上がります
+- main にマージされると release-please がバージョンPR（`CHANGELOG.md` とバージョン番号の更新）を自動作成・更新します
+- そのバージョンPRをマージすると、GitHub Releaseとタグが自動作成され、各OS向けのビルドが自動でアップロードされて即公開されます
